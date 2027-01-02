@@ -1,22 +1,18 @@
 services:
   postgres:
-    image: m.daocloud.io/docker.io/library/postgres:15-alpine
-    container_name: livegis-postgres
+    image: postgres:15
+    container_name: livegis-db
     environment:
-      POSTGRES_USER: livegis
-      POSTGRES_PASSWORD: livegis123
-      POSTGRES_DB: livegis_db
+      POSTGRES_USER: gisuser
+      POSTGRES_PASSWORD: gispass
+      POSTGRES_DB: livegis
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U livegis -d livegis_db"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
+      - pgdata:/var/lib/postgresql/data
+    restart: always
 volumes:
-  postgres_data:
+  pgdata:
+
 
 
